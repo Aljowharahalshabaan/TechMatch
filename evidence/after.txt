@@ -1,0 +1,25 @@
+Revision 91356a02f73a19a94372830ee8652e1b70acfb79
+python -B verify.py
+Python 3.12.16
+TC1 can_register(5, True, 72) expected=True actual=True 100/100 PASS
+TC2 can_register(6, True, 72) expected=False actual=False 100/100 PASS
+TC3 team_status(2, 23) expected=waiting actual=waiting 100/100 PASS
+TC4 team_status(2, 24) expected=cancelled actual=cancelled 100/100 PASS
+Boundary cases: 4/4
+1000 status checks: 0.000406 seconds
+test_contract (test_registry.RegistryTests.test_contract) ... ok
+test_original_deadline (test_registry.RegistryTests.test_original_deadline) ... ok
+test_recovery (test_registry.RegistryTests.test_recovery) ... ok
+test_registration (test_registry.RegistryTests.test_registration) ... ok
+test_unique (test_registry.RegistryTests.test_unique) ... ok
+test_limits (test_rules.BoundaryTests.test_limits) ... ok
+test_special (test_rules.BoundaryTests.test_special) ... ok
+test_closed (test_session.SessionTests.test_closed) ... ok
+test_search_and_rescue (test_session.SessionTests.test_search_and_rescue) ... ok
+test_timeout (test_session.SessionTests.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
+Exit code 0
