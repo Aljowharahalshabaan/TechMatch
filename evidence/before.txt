@@ -1,0 +1,53 @@
+Revision 9b325f5ed2f472dfda41521a67062bb259cf69df
+python -B verify.py
+Python 3.12.16
+TC1 can_register(5, True, 72) expected=True actual=True 100/100 PASS
+TC2 can_register(6, True, 72) expected=False actual=False 100/100 PASS
+TC3 team_status(2, 23) expected=waiting actual=waiting 100/100 PASS
+TC4 team_status(2, 24) expected=cancelled actual=waiting 0/100 FAIL
+Boundary cases: 3/4
+1000 status checks: 0.000519 seconds
+test_contract (test_registry.RegistryTests.test_contract) ... ok
+test_original_deadline (test_registry.RegistryTests.test_original_deadline) ... FAIL
+test_recovery (test_registry.RegistryTests.test_recovery) ... ok
+test_registration (test_registry.RegistryTests.test_registration) ... ok
+test_unique (test_registry.RegistryTests.test_unique) ... ok
+test_limits (test_rules.BoundaryTests.test_limits) ... ok
+test_special (test_rules.BoundaryTests.test_special) ... 
+  test_special (test_rules.BoundaryTests.test_special) (hours=24) ... FAIL
+test_closed (test_session.SessionTests.test_closed) ... ok
+test_search_and_rescue (test_session.SessionTests.test_search_and_rescue) ... ok
+test_timeout (test_session.SessionTests.test_timeout) ... FAIL
+
+======================================================================
+FAIL: test_original_deadline (test_registry.RegistryTests.test_original_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Source_Code\test_registry.py", line 34, in test_original_deadline
+    self.assertFalse(self.r.replace("X", "d"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_special (test_rules.BoundaryTests.test_special) (hours=24)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Source_Code\test_rules.py", line 24, in test_special
+    self.assertEqual(team_status(size, hours), expected)
+AssertionError: 'waiting' != 'cancelled'
+- waiting
++ cancelled
+
+
+======================================================================
+FAIL: test_timeout (test_session.SessionTests.test_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "Source_Code\test_session.py", line 22, in test_timeout
+    self.assertIn("Replacement rejected", events)
+AssertionError: 'Replacement rejected' not found in ['Commands: add ID SKILL... | find SKILL | register TEAM ID... | list', 'leave TEAM ID | replace TEAM ID | advance HOURS | quit', 'Profile added', 'Profile added', 'Profile added', 'Profile added', 'Registered', 'waiting', 'Elapsed hours: 24', 'active', 'orbit active: b, c, d']
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.026s
+
+FAILED (failures=3)
+Exit code 1

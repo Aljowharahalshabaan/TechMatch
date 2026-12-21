@@ -1,0 +1,10 @@
+diff --git a/rules.py b/rules.py
+index fce5d00..4c584c3 100644
+--- a/rules.py
++++ b/rules.py
+@@ -22,4 +22,4 @@ def team_status(members, hours_since_drop):
+         raise ValueError("Expected 0 to 5 members and nonnegative finite hours")
+     if members >= 3:
+         return "active"
+-    return "waiting" if hours_since_drop <= 24 else "cancelled"
++    return "waiting" if hours_since_drop < 24 else "cancelled"
