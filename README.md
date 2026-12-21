@@ -54,4 +54,5 @@ Tala Alharbi is the Software Developer and leads module design, corrections and 
 
 Gand Alharbi is the QA Tester and QA Engineer and leads defect reporting, boundary tests and retesting.
 
-These roles assign responsibilities. GitHub records individual contributions and reviews.
+These roles assign responsibilities. One account published this project. No separate teammate contributions, reviews or approvals were performed. See the [publication record](docs/WORKFLOW.md).
+
