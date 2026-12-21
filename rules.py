@@ -22,4 +22,4 @@ def team_status(members, hours_since_drop):
         raise ValueError("Expected 0 to 5 members and nonnegative finite hours")
     if members >= 3:
         return "active"
-    return "waiting" if hours_since_drop <= 24 else "cancelled"
+    return "waiting" if hours_since_drop < 24 else "cancelled"
