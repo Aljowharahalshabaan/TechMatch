@@ -56,11 +56,53 @@ class Registry:
         return True
 
 
+def run(input_fn=input, show=print):
+    """Run one hackathon session with a shared event clock."""
+    start = float(input_fn("Hours until the hackathon starts: "))
+    if not valid_hours(start):
+        raise ValueError("Invalid start time")
+    r = Registry({})
+    show("Commands: add ID SKILL... | find SKILL | register TEAM ID... | list")
+    show("leave TEAM ID | replace TEAM ID | advance HOURS | quit")
+    while True:
+        words = input_fn("TechMatch> ").lower().split()
+        if not words:
+            continue
+        cmd, *args = words
+        try:
+            if cmd == "quit":
+                return
+            if cmd == "add" and len(args) >= 2 and args[0] not in r.profiles:
+                r.profiles[args[0]] = set(args[1:])
+                show("Profile added")
+            elif cmd == "find" and len(args) == 1:
+                show(", ".join(r.find(args[0])) or "No available students")
+            elif cmd == "register" and args:
+                ok = r.register(args[0], args[1:], start - r._time)
+                show("Registered" if ok else "Registration rejected")
+            elif cmd == "advance" and len(args) == 1:
+                r.advance(r._time + float(args[0]))
+                show(f"Elapsed hours: {r._time:g}")
+            elif cmd == "leave" and len(args) == 2:
+                r.leave(*args)
+                show(r.status(args[0]))
+            elif cmd == "replace" and len(args) == 2:
+                show(r.status(args[0]) if r.replace(*args) else "Replacement rejected")
+            elif cmd == "list":
+                for name, members in r._teams.items():
+                    show(f"{name} {r.status(name)}: {', '.join(sorted(members))}")
+                if not r._teams:
+                    show("No teams yet")
+            else:
+                show("Check command, arguments or duplicate ID")
+        except (KeyError, ValueError, OverflowError):
+            show("Check team, student or time")
+
+
 if __name__ == "__main__":
-    registry = Registry({"a": {"design"}, "b": {"code"}, "c": {"data"}, "d": {"code"}})
-    print("Registered:", registry.register("Orbit", ["a", "b", "c"], 72))
-    registry.leave("Orbit", "b")
-    registry.advance(23)
-    print("Hour 23:", registry.status("Orbit"), "Available coders:", registry.find("code"))
-    registry.advance(24)
-    print("Hour 24:", registry.status("Orbit"))
+    try:
+        run()
+    except (EOFError, KeyboardInterrupt):
+        print("Session ended")
+    except ValueError:
+        print("Enter a finite, nonnegative number of hours.")
